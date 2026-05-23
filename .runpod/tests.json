@@ -1,0 +1,104 @@
+{
+  "tests": [
+    {
+      "name": "diarize_single_url",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize"]
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "diarize_multi_audio_batch",
+      "input": {
+        "audio_urls": [
+          "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+          "https://github.com/openai/whisper/raw/main/tests/jfk.flac"
+        ],
+        "tasks": ["diarize"]
+      },
+      "timeout": 360000
+    },
+    {
+      "name": "rttm_output",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize", "rttm"]
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "num_speakers_two_hint",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize"],
+        "num_speakers": 2
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "min_max_speakers_range",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize"],
+        "min_speakers": 1,
+        "max_speakers": 4
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "transcribe_align_with_fake_whisper_segments",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize", "transcribe_align"],
+        "segments": [
+          {"start": 0.0, "end": 2.5, "text": "And so my fellow Americans"},
+          {"start": 2.5, "end": 5.0, "text": "ask not what your country can do for you"},
+          {"start": 5.0, "end": 8.0, "text": "ask what you can do for your country"}
+        ]
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "embed_task",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize", "embed"]
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "diarize_legacy_pipeline",
+      "input": {
+        "audio_url": "https://github.com/openai/whisper/raw/main/tests/jfk.flac",
+        "tasks": ["diarize", "rttm"],
+        "pipeline": "pyannote/speaker-diarization-3.0"
+      },
+      "timeout": 240000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "DIARIZE_PIPELINE",
+        "value": "pyannote/speaker-diarization-3.1"
+      },
+      {
+        "key": "HF_TOKEN",
+        "value": ""
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}

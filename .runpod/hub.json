@@ -1,0 +1,61 @@
+{
+  "title": "Runpod Diarize (Speaker Turns · RTTM · Whisper Align)",
+  "description": "Serverless GPU speaker diarization built on pyannote.audio. Returns speaker turns with timestamps and cluster IDs, RTTM transcripts, optional speaker embeddings, and a combine-with-transcript mode that labels faster-whisper segments by majority-voted speaker.",
+  "type": "serverless",
+  "category": "audio",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 25,
+    "presets": [
+      {
+        "name": "Diarize 3.1 (Default)",
+        "defaults": {
+          "DIARIZE_PIPELINE": "pyannote/speaker-diarization-3.1",
+          "HF_TOKEN": ""
+        }
+      },
+      {
+        "name": "Diarize 3.0",
+        "defaults": {
+          "DIARIZE_PIPELINE": "pyannote/speaker-diarization-3.0",
+          "HF_TOKEN": ""
+        }
+      },
+      {
+        "name": "Diarize Legacy",
+        "defaults": {
+          "DIARIZE_PIPELINE": "pyannote/speaker-diarization",
+          "HF_TOKEN": ""
+        }
+      },
+      {
+        "name": "Whisper-Aligned (combine with transcript)",
+        "defaults": {
+          "DIARIZE_PIPELINE": "pyannote/speaker-diarization-3.1",
+          "HF_TOKEN": ""
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "DIARIZE_PIPELINE",
+        "input": {
+          "name": "Pipeline",
+          "type": "string",
+          "description": "Which pyannote.audio pipeline to load. One of: pyannote/speaker-diarization-3.1 (default), pyannote/speaker-diarization-3.0, pyannote/speaker-diarization (legacy).",
+          "default": "pyannote/speaker-diarization-3.1"
+        }
+      },
+      {
+        "key": "HF_TOKEN",
+        "input": {
+          "name": "Hugging Face Token",
+          "type": "string",
+          "description": "REQUIRED. pyannote ships its weights under a gated Hugging Face repo. Create a read token at https://huggingface.co/settings/tokens AFTER accepting the model card terms for the chosen pipeline (e.g. https://huggingface.co/pyannote/speaker-diarization-3.1).",
+          "default": ""
+        }
+      }
+    ]
+  }
+}
